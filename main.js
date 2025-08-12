@@ -52,4 +52,31 @@ scene.add(camera);
 const canvas = document.querySelector('.draw'); // select the canvas element
 const renderer = new THREE.WebGLRenderer({ canvas }); // add the WebGLRenderer
 renderer.setSize(aspect.width, aspect.height); // Renderer size
-renderer.render(scene, camera); // display what the camera in the scene captured
+
+// Clock Class
+const clock = new THREE.Clock();
+
+const animate = () => {
+  // function will get called 60 times per second on some devices 0.01 * 60 = 0.6 on X
+  // function will get called 120 times per second on some devices 0.01 * 120 = 1.2 on X
+  // in order to make the animation same across the devices, we need to use 'clock'
+  // mesh.rotation.x += 0.01;
+
+  // GetElapsedTime
+  const elapsedTime = clock.getElapsedTime();
+  // console.log(elapsedTime);
+
+  // Update Rotation on X Axis
+  meshT.rotation.y = elapsedTime * Math.PI * 2;
+
+  // Renderer
+  renderer.render(scene, camera); // display what the camera in the scene captured
+
+  // RequestAnimationFrame
+  window.requestAnimationFrame(animate);
+};
+animate();
+
+// function will get called 60 times per second on some devices 0.01 * 60 = 0.6 on X
+// function will get called 120 times per second on some devices 0.01 * 120 = 1.2 on X
+// fps stands ofr frame per second
